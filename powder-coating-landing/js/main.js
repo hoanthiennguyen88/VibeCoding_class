@@ -64,11 +64,12 @@
   $$("[data-reveal], [data-split]").forEach((el) => revealObserver.observe(el));
 
   /* ---------- Bộ đếm số ---------- */
+  // Số thật đã có sẵn trong HTML (để Google/AI đọc được); JS chỉ chạy hiệu ứng đếm từ 0
+  const fmt = new Intl.NumberFormat(T.locale);
   const animateCount = (el) => {
     const target = +el.dataset.count;
     const duration = 1800;
     const start = performance.now();
-    const fmt = new Intl.NumberFormat(T.locale);
     const tick = (now) => {
       const p = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 4);
@@ -87,7 +88,15 @@
     },
     { threshold: 0.6 }
   );
-  $$("[data-count]").forEach((el) => countObserver.observe(el));
+  if (!reduceMotion) {
+    $$("[data-count]").forEach((el) => {
+      el.textContent = fmt.format(0);
+      countObserver.observe(el);
+    });
+  }
+
+  /* ---------- Nút mạng xã hội chưa có link: không nhảy trang ---------- */
+  $$('a[data-pending]').forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
 
   /* ---------- Từ xoay vòng trong hero ---------- */
   const rotator = $(".rotator");

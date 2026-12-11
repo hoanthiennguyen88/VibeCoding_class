@@ -1,0 +1,32 @@
+# robots.txt – htct.vn
+# Cho phép mọi công cụ tìm kiếm và bot AI đọc website
+
+User-agent: *
+Allow: /
+
+# Bot của các công cụ AI (ChatGPT, Gemini/AI Overviews, Perplexity, Claude, Cốc Cốc...)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: coccocbot-web
+Allow: /
+
+Sitemap: https://htct.vn/sitemap.xml
