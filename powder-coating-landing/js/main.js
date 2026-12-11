@@ -1,5 +1,6 @@
 /* =========================================================
-   VOLTRA — Landing page interactions (vanilla JS)
+   HTCT — Landing page interactions (vanilla JS)
+   Dùng chung cho index.html (vi) và en.html (en)
    ========================================================= */
 (() => {
   "use strict";
@@ -7,6 +8,26 @@
   const $ = (s, ctx = document) => ctx.querySelector(s);
   const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Chuỗi theo ngôn ngữ ---------- */
+  const EN = document.documentElement.lang.startsWith("en");
+  const T = EN
+    ? {
+        locale: "en-IN",
+        openMenu: "Open menu",
+        closeMenu: "Close menu",
+        subject: "Powder coating line quote request",
+        fields: ["Name", "Phone", "Company", "Email", "Requirement", "Parts to coat"],
+        thanks: (n) => `Thank you, ${n}! Your email app has opened. Just press Send, or call +84 938 488 067.`,
+      }
+    : {
+        locale: "vi-VN",
+        openMenu: "Mở menu",
+        closeMenu: "Đóng menu",
+        subject: "Yêu cầu báo giá dây chuyền sơn tĩnh điện",
+        fields: ["Họ và tên", "Số điện thoại", "Công ty", "Email", "Nhu cầu", "Sản phẩm cần sơn"],
+        thanks: (n) => `Cảm ơn ${n}! Ứng dụng email đã được mở, bạn chỉ cần bấm Gửi. Hoặc nhắn Zalo 0938 488 067.`,
+      };
 
   /* ---------- Ảnh lỗi -> ẩn để hiện nền xanh dự phòng ---------- */
   $$("img").forEach((img) => {
@@ -47,7 +68,7 @@
     const target = +el.dataset.count;
     const duration = 1800;
     const start = performance.now();
-    const fmt = new Intl.NumberFormat("vi-VN");
+    const fmt = new Intl.NumberFormat(T.locale);
     const tick = (now) => {
       const p = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 4);
@@ -87,7 +108,8 @@
   const scrollText = $("[data-scroll-text]");
   let litWords = [];
   if (scrollText) {
-    const accent = ["lớp", "phủ", "đẹp", "chính", "xác"];
+    // các từ được tô màu nhấn: khai báo trong HTML bằng data-accent="từ1,từ2"
+    const accent = (scrollText.dataset.accent || "").toLowerCase().split(",").map((s) => s.trim());
     scrollText.innerHTML = scrollText.textContent
       .trim()
       .split(/\s+/)
@@ -109,7 +131,7 @@
     burger.classList.toggle("is-open", open);
     header.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+    burger.setAttribute("aria-label", open ? T.closeMenu : T.openMenu);
   };
   burger.addEventListener("click", () => toggleMenu(!nav.classList.contains("is-open")));
   $$("a", nav).forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
@@ -360,17 +382,12 @@
         $(".has-error input", form)?.focus();
         return;
       }
-      const btn = $('button[type="submit"]', form);
-      btn.disabled = true;
-      btn.textContent = "Đang gửi...";
-      // TODO: thay bằng fetch() tới API/backend thật của bạn
-      setTimeout(() => {
-        const name = form.elements.namedItem("name").value.trim();
-        success.textContent = `Cảm ơn ${name}! Chúng tôi sẽ liên hệ trong 24 giờ.`;
-        form.reset();
-        btn.disabled = false;
-        btn.textContent = "Gửi yêu cầu";
-      }, 900);
+      // Chưa có backend: mở ứng dụng email với nội dung điền sẵn gửi tới info@htct.vn
+      const v = (n) => (form.elements.namedItem(n)?.value || "").trim();
+      const keys = ["name", "phone", "company", "email", "product", "note"];
+      const body = keys.map((k, i) => `${T.fields[i]}: ${v(k)}`).join("\n");
+      window.location.href = `mailto:info@htct.vn?subject=${encodeURIComponent(T.subject)}&body=${encodeURIComponent(body)}`;
+      success.textContent = T.thanks(v("name"));
     });
   }
 
