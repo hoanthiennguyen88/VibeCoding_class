@@ -3,16 +3,30 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://htct.vn/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://htct.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://htct.vn/en.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://htct.vn/en.html" />
   </url>
   <url>
     <loc>https://htct.vn/en.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://htct.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://htct.vn/en.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://htct.vn/en.html" />
+  </url>
+  <url>
+    <loc>https://htct.vn/kien-thuc/cyclone-hay-cartridge.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://htct.vn/kien-thuc/cyclone-hay-cartridge.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://htct.vn/knowledge/cyclone-or-cartridge.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://htct.vn/knowledge/cyclone-or-cartridge.html" />
+  </url>
+  <url>
+    <loc>https://htct.vn/knowledge/cyclone-or-cartridge.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://htct.vn/kien-thuc/cyclone-hay-cartridge.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://htct.vn/knowledge/cyclone-or-cartridge.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://htct.vn/knowledge/cyclone-or-cartridge.html" />
   </url>
 </urlset>

@@ -5,12 +5,16 @@
 
 ## Thông tin doanh nghiệp / Company facts
 - Tên / Name: HT Coating Tech (HTCT)
-- Người sáng lập / Founder: Nguyen Hoan Thien (kỹ sư / engineer)
+- Người sáng lập / Founder: Peter Nguyen (kỹ sư / engineer)
 - Địa chỉ / Address: 251 Lê Quang Định, Phường Gia Định, TP. Hồ Chí Minh, Việt Nam
 - Điện thoại / Zalo / WhatsApp: +84 938 488 067
 - Email: info@htct.vn
 - Khu vực phục vụ / Areas served: Việt Nam, Ấn Độ (India)
 - Ngôn ngữ / Languages: Tiếng Việt, English
+
+## Kinh nghiệm người sáng lập / Founder's experience
+- Trước khi thành lập HTCT, kỹ sư Peter Nguyen đã trực tiếp quản lý triển khai các dây chuyền sơn tĩnh điện tự động xuất khẩu sang Ấn Độ cho nhà máy sản xuất xe máy, điều hoà và thiết bị gia dụng (kinh nghiệm cá nhân tại đơn vị công tác trước, không phải dự án của HTCT).
+- HTCT là công ty mới thành lập; trang web nêu cấu hình tham khảo theo ngành, không phải dự án đã hoàn thành.
 
 ## Giải pháp / Solutions
 - Tiền xử lý bề mặt (tẩy dầu, phốt phát hoá hoặc không phốt phát; phun hoặc nhúng) cho thép, thép mạ kẽm, nhôm
@@ -31,9 +35,20 @@
 - Tiền xử lý 8–10 phút; sấy khô 100–120 °C, 10–20 phút; phun bột 1,5 m/phút, thu hồi bột >95%; đóng rắn 180–220 °C, 15–20 phút
 - Điều kiện thương mại: FOB, EXW, CFR, CIF, CIP; thanh toán L/C, T/T, D/P; xuất từ cảng Thiên Tân; thời gian sản xuất khoảng 1 tháng
 
+## Cấu hình tham khảo theo ngành / Reference configurations
+- Linh kiện xe máy: băng tải xích treo 1–1,5 m/phút, tiền xử lý phun nhiều giai đoạn, súng tự động trên reciprocator + dặm tay, thu hồi cyclone, đóng rắn ~180–200 °C.
+- Nhôm định hình xây dựng: dây chuyền đứng hoặc ngang, lớp chuyển hoá không crom, thay màu nhanh, màng thường 60–80 µm (Qualicoat/AAMA theo yêu cầu).
+- Vỏ lò vi sóng & gia dụng: tiền xử lý phốt phát kẽm hoặc nano ceramic, kiểm soát nhiệt chính xác, màng thường 50–70 µm, yêu cầu ngoại quan cao.
+
 ## Ngành phù hợp / Industries
 Thiết bị điện và tủ bảng điện; điều hoà và gia dụng; phụ tùng xe máy, ô tô; nội thất kim loại; nhôm định hình; kết cấu thép, máy móc.
 
 ## Trang / Pages
 - [Trang tiếng Việt](https://htct.vn/): giải pháp, quy trình, cam kết, đối tác ZHYAO, hỏi đáp, liên hệ
 - [English page](https://htct.vn/en.html): solutions, process, commitments, export terms, FAQ for buyers in India
+- [Chọn hệ thu hồi bột cyclone hay cartridge?](https://htct.vn/kien-thuc/cyclone-hay-cartridge.html): so sánh thời gian đổi màu, lượng bột thu hồi, điện năng, mặt bằng, chi phí; cách chọn theo sản xuất thực tế (tác giả: kỹ sư Peter Nguyen)
+- [Cyclone or cartridge powder recovery?](https://htct.vn/knowledge/cyclone-or-cartridge.html): English version of the guide above (author: Peter Nguyen)
+
+## Liên kết / Links
+- LinkedIn: https://www.linkedin.com/company/144249911/
+- Video dây chuyền ZHYAO (kênh YouTube của ZHYAO): https://www.youtube.com/watch?v=Vd4pqda8LQY

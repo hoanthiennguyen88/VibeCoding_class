@@ -16,8 +16,7 @@
         locale: "en-IN",
         openMenu: "Open menu",
         closeMenu: "Close menu",
-        subject: "Powder coating line quote request",
-        fields: ["Name", "Phone", "Company", "Email", "Requirement", "Parts to coat"],
+        subject: "Powder coating line – requirement list",
         thanks: (n) => `Thank you, ${n}! Your email app has opened. Just press Send, or call +84 938 488 067.`,
       }
     : {
@@ -25,7 +24,6 @@
         openMenu: "Mở menu",
         closeMenu: "Đóng menu",
         subject: "Yêu cầu báo giá dây chuyền sơn tĩnh điện",
-        fields: ["Họ và tên", "Số điện thoại", "Công ty", "Email", "Nhu cầu", "Sản phẩm cần sơn"],
         thanks: (n) => `Cảm ơn ${n}! Ứng dụng email đã được mở, bạn chỉ cần bấm Gửi. Hoặc nhắn Zalo 0938 488 067.`,
       };
 
@@ -94,6 +92,30 @@
       countObserver.observe(el);
     });
   }
+
+  /* ---------- Video YouTube: chỉ tải khi bấm phát ---------- */
+  // YouTube cần biết trang nào đang nhúng video (HTTP Referer), nếu không sẽ báo "Error 153".
+  // Trang mở trực tiếp từ file trên máy (file://) không gửi được Referer → mở video trên YouTube ở tab mới.
+  $$(".video-lite").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.yt;
+      if (!/^https?:$/.test(location.protocol)) {
+        window.open(`https://www.youtube.com/watch?v=${id}`, "_blank", "noopener");
+        return;
+      }
+      const wrap = document.createElement("div");
+      wrap.className = "video-frame";
+      const iframe = document.createElement("iframe");
+      const params = new URLSearchParams({ autoplay: "1", rel: "0", playsinline: "1", origin: location.origin });
+      iframe.src = `https://www.youtube.com/embed/${id}?${params}`;
+      iframe.title = btn.getAttribute("aria-label");
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      wrap.appendChild(iframe);
+      btn.replaceWith(wrap);
+    })
+  );
 
   /* ---------- Nút mạng xã hội chưa có link: không nhảy trang ---------- */
   $$('a[data-pending]').forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
@@ -375,28 +397,85 @@
   const form = $("#quoteForm");
   if (form) {
     const success = $(".form__success", form);
-    const validate = (input) => {
-      const field = input.closest(".field");
-      const ok = input.checkValidity() && (!input.required || input.value.trim() !== "");
-      field.classList.toggle("has-error", !ok);
+    const steps = $$(".form__step", form);
+    const progress = $$(".form__progress li", form);
+    const btnPrev = $("[data-prev]", form);
+    const btnNext = $("[data-next]", form);
+    const btnSubmit = $('button[type="submit"]', form);
+    let current = 0;
+
+    const fieldsIn = (scope) => $$("input:not([type=checkbox]), select, textarea", scope);
+    const validate = (el) => {
+      const ok = el.checkValidity() && (!el.required || el.value.trim() !== "");
+      el.closest(".field")?.classList.toggle("has-error", !ok);
       return ok;
     };
-    $$("input", form).forEach((i) => i.addEventListener("blur", () => validate(i)));
+    const validateStep = (i) => fieldsIn(steps[i]).map(validate).every(Boolean);
+    fieldsIn(form).forEach((el) => el.addEventListener("blur", () => validate(el)));
+
+    const showStep = (i) => {
+      current = i;
+      steps.forEach((s, j) => (s.hidden = j !== i));
+      progress.forEach((p, j) => {
+        p.classList.toggle("is-active", j === i);
+        p.classList.toggle("is-done", j < i);
+      });
+      btnPrev.hidden = i === 0;
+      btnNext.hidden = i === steps.length - 1;
+      btnSubmit.hidden = i !== steps.length - 1;
+      fieldsIn(steps[i])[0]?.focus({ preventScroll: true });
+    };
+    const goNext = () => {
+      if (validateStep(current)) showStep(current + 1);
+      else $(".has-error input, .has-error select", steps[current])?.focus();
+    };
+    btnNext.addEventListener("click", goNext);
+    btnPrev.addEventListener("click", () => showStep(current - 1));
+
+    // Thứ tự và nhãn tiếng Anh theo đúng "Requirement List" của ZHYAO, để chuyển tiếp email cho nhà máy
+    const ORDER = [
+      ["company", "Company name"],
+      ["name", "Contact person"],
+      ["position", "Position"],
+      ["phone", "Phone / Zalo / WhatsApp"],
+      ["email", "Email"],
+      ["country", "Country the coating line applies"],
+      ["enclosure", "Factory enclosure (L*W*H, m)"],
+      ["workpiece_size", "Workpiece size max (L*W*H, mm)"],
+      ["material", "Workpiece materials"],
+      ["weight_max", "Max weight per workpiece (kg)"],
+      ["weight_regular", "Regular weight per workpiece (kg)"],
+      ["output", "Output capacity (pcs/day, 8h)"],
+      ["heating", "Heating energy"],
+      ["coating_method", "Coating method"],
+      ["color_change", "Frequent powder color change (Y/N)"],
+      ["colors", "Number of colors"],
+      ["pretreatment", "Pre-treatment stages request"],
+      ["product", "Requirement type"],
+      ["note", "Other requirements"],
+    ];
+    const valueOf = (name) => {
+      if (name === "pretreatment") {
+        return $$('input[name="pretreatment"]:checked', form).map((c) => c.value).join(", ");
+      }
+      return (form.elements.namedItem(name)?.value || "").trim();
+    };
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const valid = $$("input", form).map(validate).every(Boolean);
-      if (!valid) {
+      // Enter ở bước 1–2 chỉ chuyển sang bước tiếp theo
+      if (current < steps.length - 1) return goNext();
+      const firstBad = steps.findIndex((_, i) => !validateStep(i));
+      if (firstBad !== -1) {
         success.textContent = "";
-        $(".has-error input", form)?.focus();
+        showStep(firstBad);
         return;
       }
       // Chưa có backend: mở ứng dụng email với nội dung điền sẵn gửi tới info@htct.vn
-      const v = (n) => (form.elements.namedItem(n)?.value || "").trim();
-      const keys = ["name", "phone", "company", "email", "product", "note"];
-      const body = keys.map((k, i) => `${T.fields[i]}: ${v(k)}`).join("\n");
-      window.location.href = `mailto:info@htct.vn?subject=${encodeURIComponent(T.subject)}&body=${encodeURIComponent(body)}`;
-      success.textContent = T.thanks(v("name"));
+      const body = ORDER.map(([k, label]) => `${label}: ${valueOf(k) || "-"}`).join("\n");
+      const subject = `${T.subject} – ${valueOf("company") || valueOf("name")} (${valueOf("country")})`;
+      window.location.href = `mailto:info@htct.vn?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      success.textContent = T.thanks(valueOf("name"));
     });
   }
 
