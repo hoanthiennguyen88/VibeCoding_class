@@ -17,14 +17,24 @@
         openMenu: "Open menu",
         closeMenu: "Close menu",
         subject: "Powder coating line – requirement list",
-        thanks: (n) => `Thank you, ${n}! Your email app has opened. Just press Send, or call +84 938 488 067.`,
+        resultTitle: "Review your request",
+        resultHelp: "Press “Send by email” to open your email app with everything filled in, or copy the text and send it to info@htct.vn or WhatsApp +84 938 488 067.",
+        sendEmail: "Send by email",
+        copy: "Copy text",
+        copied: "Copied ✓",
+        copyFail: "Could not copy automatically. Select the text and copy it manually.",
       }
     : {
         locale: "vi-VN",
         openMenu: "Mở menu",
         closeMenu: "Đóng menu",
         subject: "Yêu cầu báo giá dây chuyền sơn tĩnh điện",
-        thanks: (n) => `Cảm ơn ${n}! Ứng dụng email đã được mở, bạn chỉ cần bấm Gửi. Hoặc nhắn Zalo 0938 488 067.`,
+        resultTitle: "Kiểm tra lại thông tin của bạn",
+        resultHelp: "Bấm “Gửi qua email” để mở ứng dụng email với nội dung điền sẵn, hoặc sao chép nội dung và gửi tới info@htct.vn hay Zalo 0938 488 067.",
+        sendEmail: "Gửi qua email",
+        copy: "Sao chép nội dung",
+        copied: "Đã sao chép ✓",
+        copyFail: "Không sao chép tự động được. Hãy bôi đen nội dung và sao chép thủ công.",
       };
 
   /* ---------- Ảnh lỗi -> ẩn để hiện nền xanh dự phòng ---------- */
@@ -94,15 +104,15 @@
   }
 
   /* ---------- Video YouTube: chỉ tải khi bấm phát ---------- */
-  // YouTube cần biết trang nào đang nhúng video (HTTP Referer), nếu không sẽ báo "Error 153".
-  // Trang mở trực tiếp từ file trên máy (file://) không gửi được Referer → mở video trên YouTube ở tab mới.
+  // Nút video là một link YouTube thật. Chỉ nhúng video ngay trên trang khi chạy trên htct.vn hoặc
+  // localhost: nơi khác (mở từ file, trang xem trước…) YouTube có thể báo "Error 153" hoặc bị chặn,
+  // nên để link mở YouTube ở tab mới như bình thường.
+  const canEmbed = /(^|\.)htct\.vn$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
   $$(".video-lite").forEach((btn) =>
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
+      if (!canEmbed) return;
+      e.preventDefault();
       const id = btn.dataset.yt;
-      if (!/^https?:$/.test(location.protocol)) {
-        window.open(`https://www.youtube.com/watch?v=${id}`, "_blank", "noopener");
-        return;
-      }
       const wrap = document.createElement("div");
       wrap.className = "video-frame";
       const iframe = document.createElement("iframe");
@@ -471,12 +481,54 @@
         showStep(firstBad);
         return;
       }
-      // Chưa có backend: mở ứng dụng email với nội dung điền sẵn gửi tới info@htct.vn
+      // Chưa có backend: hiện bản tóm tắt để khách gửi qua email (điền sẵn) hoặc sao chép.
+      // Không tự nhận là "đã gửi", vì link mailto không chạy được trên mọi máy.
       const body = ORDER.map(([k, label]) => `${label}: ${valueOf(k) || "-"}`).join("\n");
       const subject = `${T.subject} – ${valueOf("company") || valueOf("name")} (${valueOf("country")})`;
-      window.location.href = `mailto:info@htct.vn?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      success.textContent = T.thanks(valueOf("name"));
+      showResult(subject, body);
     });
+
+    const showResult = (subject, body) => {
+      let box = $(".form__result", form);
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "form__result";
+        box.innerHTML = `
+          <h4></h4>
+          <p class="form__result-help"></p>
+          <textarea readonly rows="8"></textarea>
+          <div class="form__result-actions">
+            <a class="btn btn--primary" data-mail></a>
+            <button type="button" class="btn btn--light" data-copy></button>
+          </div>
+          <p class="form__result-msg" role="status" aria-live="polite"></p>`;
+        $(".form__nav", form).after(box);
+        $("[data-copy]", box).addEventListener("click", async () => {
+          const ta = $("textarea", box);
+          const msg = $(".form__result-msg", box);
+          try {
+            await navigator.clipboard.writeText(ta.value);
+            $("[data-copy]", box).textContent = T.copied;
+            msg.textContent = "";
+          } catch {
+            ta.focus();
+            ta.select();
+            msg.textContent = T.copyFail;
+          }
+        });
+      }
+      $("h4", box).textContent = T.resultTitle;
+      $(".form__result-help", box).textContent = T.resultHelp;
+      $("textarea", box).value = `${subject}\n\n${body}`;
+      $("textarea", box).setAttribute("aria-label", T.resultTitle);
+      const mail = $("[data-mail]", box);
+      mail.textContent = T.sendEmail;
+      mail.href = `mailto:info@htct.vn?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      $("[data-copy]", box).textContent = T.copy;
+      $(".form__result-msg", box).textContent = "";
+      success.textContent = "";
+      box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    };
   }
 
   /* ---------- Năm ở footer ---------- */
