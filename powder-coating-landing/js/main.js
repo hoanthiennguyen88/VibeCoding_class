@@ -23,6 +23,11 @@
         copy: "Copy text",
         copied: "Copied ✓",
         copyFail: "Could not copy automatically. Select the text and copy it manually.",
+        sent: (n) => `Thank you${n ? ", " + n : ""}! HTCT has received your request and will reply within one working day. Have drawings? Send them to info@htct.vn or WhatsApp +84 938 488 067.`,
+        nlOk: (m) => `Subscribed. The next issue will go to ${m}.`,
+        nlFallback: "Online sign-up is not connected yet. Press the button below to send your subscription by email.",
+        nlMail: "Subscribe by email",
+        nlSubject: "Newsletter subscription",
       }
     : {
         locale: "vi-VN",
@@ -35,6 +40,11 @@
         copy: "Sao chép nội dung",
         copied: "Đã sao chép ✓",
         copyFail: "Không sao chép tự động được. Hãy bôi đen nội dung và sao chép thủ công.",
+        sent: (n) => `Cảm ơn${n ? " " + n : ""}! HTCT đã nhận yêu cầu và sẽ phản hồi trong 1 ngày làm việc. Có bản vẽ, vui lòng gửi kèm qua info@htct.vn hoặc Zalo 0938 488 067.`,
+        nlOk: (m) => `Đăng ký thành công. Số bản tin tiếp theo sẽ được gửi tới ${m}.`,
+        nlFallback: "Đăng ký trực tuyến chưa được kết nối. Bấm nút bên dưới để gửi đăng ký qua email.",
+        nlMail: "Gửi đăng ký qua email",
+        nlSubject: "Đăng ký bản tin kỹ thuật",
       };
 
   /* ---------- Ảnh lỗi -> ẩn để hiện nền xanh dự phòng ---------- */
@@ -110,6 +120,7 @@
   const canEmbed = /(^|\.)htct\.vn$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
   $$(".video-lite").forEach((btn) =>
     btn.addEventListener("click", (e) => {
+      window.HTCT_CRM?.track.video();
       if (!canEmbed) return;
       e.preventDefault();
       const id = btn.dataset.yt;
@@ -126,6 +137,52 @@
       btn.replaceWith(wrap);
     })
   );
+
+  /* ---------- Ghi nhận ngành khách quan tâm (gửi kèm khi khách tự gửi form) ---------- */
+  $$("[data-interest]").forEach((el) =>
+    el.addEventListener("click", () => window.HTCT_CRM?.track.interest(el.dataset.interest))
+  );
+
+  /* ---------- Form bản tin ---------- */
+  const nl = $("#newsletterForm");
+  if (nl) {
+    const status = $(".nl-status", nl);
+    nl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = nl.elements.namedItem("email");
+      const consent = nl.elements.namedItem("consent");
+      const okEmail = email.value.trim() !== "" && email.checkValidity();
+      email.closest(".field").classList.toggle("has-error", !okEmail);
+      consent.closest(".nl-consent").classList.toggle("has-error", !consent.checked);
+      if (!okEmail) return email.focus();
+      if (!consent.checked) return consent.focus();
+
+      const keys = ["email", "name", "company", "country", "industry", "role", "stage"];
+      const fields = Object.fromEntries(keys.map((k) => [k, (nl.elements.namedItem(k)?.value || "").trim()]));
+      fields.consent = "yes";
+      window.HTCT_CRM?.track.interest(fields.industry);
+
+      const btn = $('button[type="submit"]', nl);
+      btn.disabled = true;
+      const res = window.HTCT_CRM ? await window.HTCT_CRM.submit("newsletter", fields) : { ok: false };
+      btn.disabled = false;
+      status.textContent = "";
+      if (res.ok) {
+        status.textContent = T.nlOk(fields.email);
+        nl.reset();
+        return;
+      }
+      // Chưa nối CRM: cho khách gửi đăng ký qua email, không báo "thành công"
+      const body = keys.map((k) => `${k}: ${fields[k] || "-"}`).join("\n") + "\nconsent: yes";
+      const p = document.createElement("p");
+      p.textContent = T.nlFallback;
+      const a = document.createElement("a");
+      a.className = "btn btn--light btn--sm";
+      a.href = `mailto:info@htct.vn?subject=${encodeURIComponent(T.nlSubject)}&body=${encodeURIComponent(body)}`;
+      a.textContent = T.nlMail;
+      status.append(p, a);
+    });
+  }
 
   /* ---------- Nút mạng xã hội chưa có link: không nhảy trang ---------- */
   $$('a[data-pending]').forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
@@ -463,15 +520,17 @@
       ["pretreatment", "Pre-treatment stages request"],
       ["product", "Requirement type"],
       ["note", "Other requirements"],
+      ["consent", "Newsletter consent"],
     ];
     const valueOf = (name) => {
       if (name === "pretreatment") {
         return $$('input[name="pretreatment"]:checked', form).map((c) => c.value).join(", ");
       }
+      if (name === "consent") return form.elements.namedItem("consent")?.checked ? "yes" : "";
       return (form.elements.namedItem(name)?.value || "").trim();
     };
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       // Enter ở bước 1–2 chỉ chuyển sang bước tiếp theo
       if (current < steps.length - 1) return goNext();
@@ -485,6 +544,22 @@
       // Không tự nhận là "đã gửi", vì link mailto không chạy được trên mọi máy.
       const body = ORDER.map(([k, label]) => `${label}: ${valueOf(k) || "-"}`).join("\n");
       const subject = `${T.subject} – ${valueOf("company") || valueOf("name")} (${valueOf("country")})`;
+
+      // Đã nối CRM: gửi thẳng (kèm ngữ cảnh khách). Chưa nối hoặc lỗi: hiện bản tóm tắt để gửi email.
+      if (window.HTCT_CRM?.configured()) {
+        btnSubmit.disabled = true;
+        const fields = Object.fromEntries(ORDER.map(([k]) => [k, valueOf(k)]));
+        const res = await window.HTCT_CRM.submit("quote", fields);
+        btnSubmit.disabled = false;
+        if (res.ok) {
+          const name = valueOf("name");
+          $(".form__result", form)?.remove();
+          form.reset();
+          showStep(0);
+          success.textContent = T.sent(name);
+          return;
+        }
+      }
       showResult(subject, body);
     });
 

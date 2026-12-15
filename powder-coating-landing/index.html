@@ -456,7 +456,7 @@
           <p class="muted section-head__note" data-reveal="up">Cấu hình tham khảo, không phải dự án đã thực hiện. Thông số thực tế được HTCT tính theo bản vẽ, sản lượng và mặt bằng của từng nhà máy.</p>
         </div>
         <div class="config-grid">
-          <article class="config" data-reveal="up">
+          <article class="config" data-interest="Two-wheeler &amp; auto parts" data-reveal="up">
             <span class="config__tag">01</span>
             <h3>Linh kiện xe máy</h3>
             <p class="config__lead">Giá đỡ, chân chống, khung phụ, ốp và các chi tiết kim loại.</p>
@@ -469,7 +469,7 @@
             </dl>
             <p class="config__note"><strong>Lưu ý:</strong> chi tiết dày, khối lượng lớn cần thời gian gia nhiệt dài hơn; nên kiểm tra độ bám dính và thử phun muối khi nghiệm thu.</p>
           </article>
-          <article class="config" data-reveal="up" data-delay="120">
+          <article class="config" data-interest="Architectural aluminium" data-reveal="up" data-delay="120">
             <span class="config__tag">02</span>
             <h3>Nhôm định hình xây dựng</h3>
             <p class="config__lead">Thanh nhôm cửa, vách kính, lan can, khung nhôm.</p>
@@ -482,7 +482,7 @@
             </dl>
             <p class="config__note"><strong>Lưu ý:</strong> nhiều dự án yêu cầu theo tiêu chuẩn Qualicoat hoặc AAMA; nên chốt tiêu chuẩn ngay từ bước thiết kế.</p>
           </article>
-          <article class="config" data-reveal="up" data-delay="240">
+          <article class="config" data-interest="Home appliances &amp; HVAC" data-reveal="up" data-delay="240">
             <span class="config__tag">03</span>
             <h3>Vỏ lò vi sóng &amp; thiết bị gia dụng</h3>
             <p class="config__lead">Vỏ lò vi sóng, vỏ điều hoà, tấm ốp, chi tiết tủ kim loại mỏng.</p>
@@ -499,6 +499,87 @@
         <div class="config-cta" data-reveal="up">
           <a href="#lien-he" class="btn btn--primary">Gửi bản vẽ để nhận cấu hình cho sản phẩm của bạn</a>
         </div>
+      </div>
+    </section>
+    <!-- ============ BẢN TIN KỸ THUẬT ============ -->
+    <section class="newsletter-band" id="ban-tin">
+      <div class="container nl-grid">
+        <div class="nl-text" data-reveal="up">
+          <p class="eyebrow eyebrow--light">Bản tin kỹ thuật</p>
+          <h2>Kiến thức sơn tĩnh điện, mỗi tháng một email</h2>
+          <p>Chọn thiết bị, tối ưu chi phí bột và năng lượng, kinh nghiệm nghiệm thu dây chuyền, thị trường Việt Nam và Ấn Độ. Do kỹ sư viết, không quảng cáo dồn dập.</p>
+          <ul class="nl-points">
+            <li>Hướng dẫn kỹ thuật từ dự án thực tế</li>
+            <li>Checklist đầu tư và nghiệm thu dây chuyền</li>
+            <li>Hủy đăng ký bất kỳ lúc nào, chỉ một cú bấm</li>
+          </ul>
+        </div>
+        <form class="nl-form" id="newsletterForm" novalidate data-reveal="right">
+          <div class="form__row">
+            <label class="field">
+              <span>Email *</span>
+              <input type="email" name="email" required autocomplete="email" />
+              <small class="field__error">Vui lòng nhập email hợp lệ</small>
+            </label>
+            <label class="field">
+              <span>Họ và tên</span>
+              <input type="text" name="name" autocomplete="name" />
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>Công ty</span>
+              <input type="text" name="company" autocomplete="organization" />
+            </label>
+            <label class="field">
+              <span>Quốc gia</span>
+              <select name="country">
+                <option value="Vietnam">Việt Nam</option>
+                <option value="India">Ấn Độ</option>
+                <option value="Other">Khác</option>
+              </select>
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>Ngành sản xuất</span>
+              <select name="industry">
+                <option value="">Chọn ngành</option>
+                <option value="Two-wheeler & auto parts">Phụ tùng xe máy, ô tô</option>
+                <option value="Architectural aluminium">Nhôm định hình</option>
+                <option value="Home appliances & HVAC">Gia dụng, điều hoà</option>
+                <option value="Electrical cabinets">Tủ bảng điện</option>
+                <option value="Metal furniture">Nội thất kim loại</option>
+                <option value="Steel structures & machinery">Kết cấu thép, máy móc</option>
+                <option value="Other">Khác</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Vai trò của bạn</span>
+              <select name="role">
+                <option value="">Chọn vai trò</option>
+                <option value="Owner / Director">Chủ doanh nghiệp / Giám đốc</option>
+                <option value="Production / Engineering">Sản xuất / Kỹ thuật</option>
+                <option value="Purchasing">Mua hàng</option>
+                <option value="Other">Khác</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Kế hoạch đầu tư dây chuyền</span>
+            <select name="stage">
+              <option value="Learning">Đang tìm hiểu</option>
+              <option value="Planning 6-12 months">Dự kiến đầu tư trong 6–12 tháng</option>
+              <option value="Need quote now">Cần báo giá ngay</option>
+            </select>
+          </label>
+          <label class="nl-consent">
+            <input type="checkbox" name="consent" value="yes" required />
+            <span>Tôi đồng ý nhận bản tin kỹ thuật từ HT Coating Tech qua email. Thông tin chỉ dùng để gửi bản tin và tư vấn, không chia sẻ cho bên khác. Có thể hủy bất kỳ lúc nào.</span>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Đăng ký nhận bản tin</button>
+          <div class="nl-status" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </section>
     <!-- ============ VỀ HTCT + HỎI ĐÁP ============ -->
@@ -714,6 +795,10 @@
               <span>Yêu cầu khác</span>
               <textarea name="note" rows="3" placeholder="Loại sản phẩm, tiêu chuẩn màng sơn, thời gian mong muốn…"></textarea>
             </label>
+            <label class="nl-consent nl-consent--light">
+              <input type="checkbox" name="consent" value="yes" />
+              <span>Nhận thêm bản tin kỹ thuật sơn tĩnh điện hằng tháng (có thể hủy bất kỳ lúc nào).</span>
+            </label>
           </fieldset>
 
           <div class="form__nav">
@@ -768,6 +853,7 @@
   <a href="#top" class="to-top" aria-label="Lên đầu trang">↑</a>
   <a class="zalo-fab" href="https://zalo.me/0938488067" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho HTCT">Zalo</a>
 
+  <script src="js/crm.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

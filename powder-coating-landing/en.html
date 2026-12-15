@@ -454,7 +454,7 @@
           <p class="muted section-head__note" data-reveal="up">Reference configurations, not completed projects. Actual specs are engineered by HTCT from your drawings, throughput and floor plan.</p>
         </div>
         <div class="config-grid">
-          <article class="config" data-reveal="up">
+          <article class="config" data-interest="Two-wheeler &amp; auto parts" data-reveal="up">
             <span class="config__tag">01</span>
             <h3>Two-wheeler parts</h3>
             <p class="config__lead">Brackets, side stands, sub-frames, covers and other metal parts.</p>
@@ -467,7 +467,7 @@
             </dl>
             <p class="config__note"><strong>Note:</strong> thick, heavy parts need longer heat-up time; include adhesion and salt-spray tests in acceptance.</p>
           </article>
-          <article class="config" data-reveal="up" data-delay="120">
+          <article class="config" data-interest="Architectural aluminium" data-reveal="up" data-delay="120">
             <span class="config__tag">02</span>
             <h3>Architectural aluminium</h3>
             <p class="config__lead">Window and door profiles, curtain wall, railings, frames.</p>
@@ -480,7 +480,7 @@
             </dl>
             <p class="config__note"><strong>Note:</strong> many projects specify Qualicoat or AAMA; fix the standard at the design stage.</p>
           </article>
-          <article class="config" data-reveal="up" data-delay="240">
+          <article class="config" data-interest="Home appliances &amp; HVAC" data-reveal="up" data-delay="240">
             <span class="config__tag">03</span>
             <h3>Microwave &amp; home appliances</h3>
             <p class="config__lead">Microwave casings, AC housings, panels, thin sheet-metal parts.</p>
@@ -497,6 +497,87 @@
         <div class="config-cta" data-reveal="up">
           <a href="#contact" class="btn btn--primary">Send drawings for a configuration for your parts</a>
         </div>
+      </div>
+    </section>
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter-band" id="newsletter">
+      <div class="container nl-grid">
+        <div class="nl-text" data-reveal="up">
+          <p class="eyebrow eyebrow--light">Engineering newsletter</p>
+          <h2>Powder coating know-how, one email a month</h2>
+          <p>Equipment selection, cutting powder and energy costs, line acceptance lessons, and what is changing in the Indian and Vietnamese markets. Written by engineers, no sales spam.</p>
+          <ul class="nl-points">
+            <li>Practical guides from real line projects</li>
+            <li>Investment and acceptance checklists</li>
+            <li>Unsubscribe any time with one click</li>
+          </ul>
+        </div>
+        <form class="nl-form" id="newsletterForm" novalidate data-reveal="right">
+          <div class="form__row">
+            <label class="field">
+              <span>Email *</span>
+              <input type="email" name="email" required autocomplete="email" />
+              <small class="field__error">Please enter a valid email</small>
+            </label>
+            <label class="field">
+              <span>Full name</span>
+              <input type="text" name="name" autocomplete="name" />
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>Company</span>
+              <input type="text" name="company" autocomplete="organization" />
+            </label>
+            <label class="field">
+              <span>Country</span>
+              <select name="country">
+                <option value="India">India</option>
+                <option value="Vietnam">Vietnam</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>Industry</span>
+              <select name="industry">
+                <option value="">Select industry</option>
+                <option value="Two-wheeler & auto parts">Two-wheeler &amp; auto parts</option>
+                <option value="Architectural aluminium">Architectural aluminium</option>
+                <option value="Home appliances & HVAC">Home appliances &amp; HVAC</option>
+                <option value="Electrical cabinets">Electrical cabinets</option>
+                <option value="Metal furniture">Metal furniture</option>
+                <option value="Steel structures & machinery">Steel structures &amp; machinery</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Your role</span>
+              <select name="role">
+                <option value="">Select role</option>
+                <option value="Owner / Director">Owner / Director</option>
+                <option value="Production / Engineering">Production / Engineering</option>
+                <option value="Purchasing">Purchasing</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Investment plan</span>
+            <select name="stage">
+              <option value="Learning">Just learning</option>
+              <option value="Planning 6-12 months">Planning to invest in 6–12 months</option>
+              <option value="Need quote now">Need a quote now</option>
+            </select>
+          </label>
+          <label class="nl-consent">
+            <input type="checkbox" name="consent" value="yes" required />
+            <span>I agree to receive the engineering newsletter from HT Coating Tech by email. My details are used only for the newsletter and consultation, never shared with third parties. I can unsubscribe at any time.</span>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Subscribe</button>
+          <div class="nl-status" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </section>
     <!-- ============ ABOUT + FAQ ============ -->
@@ -715,6 +796,10 @@
               <span>Other requirements</span>
               <textarea name="note" rows="3" placeholder="Product type, coating standard, target schedule…"></textarea>
             </label>
+            <label class="nl-consent nl-consent--light">
+              <input type="checkbox" name="consent" value="yes" />
+              <span>Also send me the monthly powder coating engineering newsletter (unsubscribe any time).</span>
+            </label>
           </fieldset>
 
           <div class="form__nav">
@@ -769,6 +854,7 @@
   <a href="#top" class="to-top" aria-label="Back to top">↑</a>
   <a class="zalo-fab zalo-fab--wa" href="https://wa.me/84938488067?text=Hello%20HTCT%2C%20I%27d%20like%20a%20quote%20for%20a%20powder%20coating%20line." target="_blank" rel="noopener" aria-label="Chat with HTCT on WhatsApp">WhatsApp</a>
 
+  <script src="js/crm.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
