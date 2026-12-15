@@ -10,42 +10,53 @@
 (() => {
   "use strict";
 
-  /* ---------------- CẤU HÌNH — sửa ở đây khi đã chọn CRM ----------------
-     • HubSpot: provider "hubspot", điền portalId và formGuid của từng form
-       (HubSpot > Marketing > Forms). Các trường ngoài chuẩn (country_install,
-       output_per_day, …) cần tạo thành Contact property cùng tên trong HubSpot.
-     • Zoho CRM Web-to-Lead / Brevo / Mailchimp: provider "webform", điền
-       action (URL form) và hidden (các trường ẩn mà form đó sinh ra), rồi
-       map tên trường của trang sang tên trường của form đó.
-  ------------------------------------------------------------------------ */
-  const CONFIG = {
-    provider: "none", // "none" | "hubspot" | "webform"
-    hubspot: {
-      portalId: "",
-      forms: { quote: "", newsletter: "" }, // formGuid
+  /* ---------------- CẤU HÌNH ZOHO CRM (Web-to-Lead) ----------------
+     Zoho CRM của HTCT đã có sẵn các trường riêng trong module Leads
+     (Install_Country, Industry_Segment, Buyer_Role, Buying_Stage, Requirement_Type,
+     Output_per_Day, Preferred_Language, Newsletter_Consent, Lead_Form,
+     Pretreatment_Stages, Line_Specs, UTM_Source, UTM_Campaign, Pages_Viewed,
+     Articles_Read, Video_Played, Web_Context).
+
+     Khi đã tạo Webform trong Zoho (Setup > Webforms > Leads), dán vào đây:
+       • action : thuộc tính action của thẻ <form> trong mã nhúng
+       • hidden : các <input type="hidden"> Zoho sinh ra (xnQsjsdp, xmIwtLD, actionType, …)
+       • names  : tên ô trong mã nhúng cho từng trường Zoho, ví dụ
+                  { Last_Name: "Last Name", Email: "Email", Install_Country: "LEADCF1", … }
+     Rồi đổi enabled thành true. Khi chưa bật, trang tự hiện bản tóm tắt để khách gửi email.
+  ------------------------------------------------------------------- */
+  // Webform "HTCT Website Form" (Zoho CRM, module Leads) — dùng chung cho form báo giá và form bản tin
+  const ZOHO_FORM = {
+    action: "https://crm.zoho.com/crm/WebToLeadForm",
+    hidden: {
+      xnQsjsdp: "02e7d002a68ab4a4c58f50ecdbfb48bf9cd8a98ebc074af8285346803fa27a24",
+      zc_gad: "",
+      xmIwtLD: "03b323a3218a09d015cf40bb7023bd4a51f1185880fa756646444accbca49c15d33c96e41d3b3040b90ee4d2d72dc28c",
+      actionType: "TGVhZHM=",
+      returnURL: "null",
+      aG9uZXlwb3Q: "", // ô bẫy chống spam của Zoho: luôn để trống
     },
-    webform: {
-      quote: { action: "", hidden: {}, map: {} },
-      newsletter: { action: "", hidden: {}, map: {} },
+    names: {
+      Last_Name: "Last Name", Email: "Email", Phone: "Phone", Company: "Company",
+      Designation: "Designation", Description: "Description",
+      Install_Country: "LEADCF1", Industry_Segment: "LEADCF2", Buyer_Role: "LEADCF3", Buying_Stage: "LEADCF4",
+      Requirement_Type: "LEADCF5", Preferred_Language: "LEADCF6", Lead_Form: "LEADCF7",
+      Pretreatment_Stages: "LEADCF8", Line_Specs: "LEADCF9", UTM_Source: "LEADCF10", UTM_Campaign: "LEADCF11",
+      Articles_Read: "LEADCF12", Web_Context: "LEADCF13", Output_per_Day: "LEADCF52",
+      Newsletter_Consent: "LEADCF53", Pages_Viewed: "LEADCF54", Video_Played: "LEADCF55",
     },
-    // Tên trường gửi sang CRM (trái: tên trên trang, phải: tên trường/property trong CRM)
-    map: {
-      name: "firstname", position: "jobtitle", company: "company", email: "email", phone: "phone",
-      country: "country_install", industry: "industry_segment", role: "buyer_role", stage: "buying_stage",
-      enclosure: "factory_enclosure", workpiece_size: "workpiece_size", material: "workpiece_material",
-      weight_max: "workpiece_weight_max", weight_regular: "workpiece_weight_regular", output: "output_per_day",
-      heating: "heating_energy", coating_method: "coating_method", color_change: "color_change",
-      colors: "number_of_colors", pretreatment: "pretreatment_stages", product: "requirement_type",
-      note: "message", consent: "newsletter_consent",
-      // Ngữ cảnh tự ghi nhận
-      lang: "preferred_language", form_kind: "lead_form", page: "conversion_page",
-      utm_source: "utm_source", utm_medium: "utm_medium", utm_campaign: "utm_campaign",
-      utm_term: "utm_term", utm_content: "utm_content",
-      first_referrer: "first_referrer", first_landing: "first_landing_page", first_visit: "first_visit_date",
-      visits: "site_visits", pages_viewed: "pages_viewed", articles_read: "articles_read",
-      video_played: "video_played", interests: "industry_interests",
-    },
+    checkboxes: ["Newsletter_Consent", "Video_Played"], // ô tick: gửi "on" khi đúng, bỏ qua khi sai
   };
+  const CONFIG = {
+    enabled: true,
+    // Zoho chỉ tạo lead khi trang gửi nằm trong "Form Location URL" của webform
+    // (form ở nơi khác vẫn nhận câu "thành công" nhưng lead bị bỏ âm thầm).
+    // Vì vậy chỉ gửi vào Zoho khi trang chạy trên các tên miền này; nơi khác
+    // (bản xem trước, máy cá nhân) dùng bản tóm tắt gửi email.
+    // Nếu web chạy cả ở www.htct.vn, thêm https://www.htct.vn vào Form Location URL trong Zoho.
+    allowedHosts: ["htct.vn", "www.htct.vn"],
+    webform: { quote: ZOHO_FORM, newsletter: ZOHO_FORM },
+  };
+  const liveHost = () => CONFIG.allowedHosts.includes(location.hostname);
 
   /* ---------------- Lưu trữ an toàn (có thể bị chặn) ---------------- */
   const store = {
@@ -100,35 +111,78 @@
     };
   };
 
-  /* ---------------- Gửi tới CRM ---------------- */
-  const mapKeys = (data, map) =>
-    Object.entries(data).filter(([, v]) => v !== "" && v != null).map(([k, v]) => [map[k] || k, String(v)]);
+  /* ---------------- Sắp dữ liệu theo đúng trường Zoho (module Leads) ---------------- */
+  const lines = (pairs) => pairs.filter(([, v]) => v !== "" && v != null).map(([k, v]) => `${k}: ${v}`).join("\n");
+  const int = (v) => (/^\d+$/.test(String(v || "").trim()) ? String(parseInt(v, 10)) : "");
 
-  const cookie = (name) => document.cookie.split("; ").find((c) => c.startsWith(name + "="))?.split("=")[1];
-
-  async function sendHubspot(kind, data) {
-    const { portalId, forms } = CONFIG.hubspot;
-    if (!portalId || !forms[kind]) return { ok: false, reason: "not-configured" };
-    const body = {
-      fields: mapKeys(data, CONFIG.map).map(([name, value]) => ({ name, value })),
-      context: { pageUri: location.href, pageName: document.title, ...(cookie("hubspotutk") ? { hutk: cookie("hubspotutk") } : {}) },
+  function buildLead(kind, d) {
+    const lastInterest = (d.interests || "").split(", ").filter(Boolean).pop() || "";
+    return {
+      Last_Name: d.name || d.email || "Website lead",
+      Email: d.email,
+      Phone: d.phone,
+      Company: d.company || "(not provided)",
+      Designation: d.position,
+      Description: d.note,
+      Install_Country: d.country,
+      Industry_Segment: d.industry || lastInterest,
+      Buyer_Role: d.role,
+      Buying_Stage: d.stage,
+      Requirement_Type: d.product,
+      Output_per_Day: int(d.output),
+      Preferred_Language: String(d.lang || "").startsWith("en") ? "English" : "Vietnamese",
+      Newsletter_Consent: d.consent === "yes" ? "true" : "false",
+      Lead_Form: kind === "quote" ? "Quote request" : "Newsletter",
+      Pretreatment_Stages: (d.pretreatment || "").split(", ").filter(Boolean),
+      Line_Specs: lines([
+        ["Factory enclosure (L*W*H, m)", d.enclosure],
+        ["Workpiece size max (L*W*H, mm)", d.workpiece_size],
+        ["Workpiece material", d.material],
+        ["Max weight per workpiece (kg)", d.weight_max],
+        ["Regular weight per workpiece (kg)", d.weight_regular],
+        ["Heating energy", d.heating],
+        ["Coating method", d.coating_method],
+        ["Frequent powder color change", d.color_change],
+        ["Number of colors", d.colors],
+      ]),
+      UTM_Source: d.utm_source,
+      UTM_Campaign: d.utm_campaign,
+      Pages_Viewed: int(d.pages_viewed),
+      Articles_Read: d.articles_read,
+      Video_Played: d.video_played === "yes" ? "true" : "false",
+      Web_Context: lines([
+        ["UTM medium", d.utm_medium],
+        ["UTM term", d.utm_term],
+        ["UTM content", d.utm_content],
+        ["First referrer", d.first_referrer],
+        ["First landing page", d.first_landing],
+        ["First visit", d.first_visit],
+        ["Visits", d.visits],
+        ["Industry interests", d.interests],
+        ["Conversion page", d.page],
+      ]),
     };
-    const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${forms[kind]}`, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
-    });
-    return { ok: res.ok, reason: res.ok ? "" : `http-${res.status}` };
   }
 
-  function sendWebform(kind, data) {
+  /* ---------------- Gửi qua Zoho Web-to-Lead (form ẩn + iframe) ---------------- */
+  function sendWebform(kind, lead) {
     const cfg = CONFIG.webform[kind];
     if (!cfg || !cfg.action) return Promise.resolve({ ok: false, reason: "not-configured" });
     return new Promise((resolve) => {
       const name = `crm_${kind}_${Date.now()}`;
       const frame = Object.assign(document.createElement("iframe"), { name, hidden: true });
-      const form = Object.assign(document.createElement("form"), { method: "POST", action: cfg.action, target: name, hidden: true });
+      const form = Object.assign(document.createElement("form"), { method: "POST", action: cfg.action, target: name, acceptCharset: "UTF-8", hidden: true });
       const add = (k, v) => form.append(Object.assign(document.createElement("input"), { type: "hidden", name: k, value: v }));
       Object.entries(cfg.hidden || {}).forEach(([k, v]) => add(k, v));
-      mapKeys(data, { ...CONFIG.map, ...(cfg.map || {}) }).forEach(([k, v]) => add(k, v));
+      Object.entries(lead).forEach(([api, value]) => {
+        const input = cfg.names[api];
+        if (!input) return; // trường chưa có trong webform → bỏ qua
+        if ((cfg.checkboxes || []).includes(api)) {
+          if (value === "true") add(input, "on");
+          return;
+        }
+        (Array.isArray(value) ? value : [value]).filter((v) => v !== "" && v != null).forEach((v) => add(input, v));
+      });
       const done = (ok) => { resolve({ ok, reason: ok ? "" : "timeout" }); setTimeout(() => { frame.remove(); form.remove(); }, 1000); };
       const timer = setTimeout(() => done(false), 15000);
       frame.addEventListener("load", () => { clearTimeout(timer); done(true); });
@@ -138,15 +192,18 @@
   }
 
   async function submit(kind, fields) {
-    const data = { ...fields, ...context(), form_kind: kind };
+    if (!CONFIG.enabled) return { ok: false, reason: "no-provider" };
+    if (!liveHost()) return { ok: false, reason: "not-live-domain" };
     try {
-      if (CONFIG.provider === "hubspot") return await sendHubspot(kind, data);
-      if (CONFIG.provider === "webform") return await sendWebform(kind, data);
-      return { ok: false, reason: "no-provider" };
-    } catch (err) {
+      return await sendWebform(kind, buildLead(kind, { ...fields, ...context() }));
+    } catch {
       return { ok: false, reason: "network" };
     }
   }
 
-  window.HTCT_CRM = { submit, track, context, configured: () => CONFIG.provider !== "none" };
+  window.HTCT_CRM = {
+    submit, track, context,
+    preview: (kind, fields) => buildLead(kind, { ...fields, ...context() }), // để kiểm tra dữ liệu sẽ gửi
+    configured: () => CONFIG.enabled && liveHost(),
+  };
 })();
