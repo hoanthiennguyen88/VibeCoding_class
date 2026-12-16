@@ -1,5 +1,21 @@
-Image credits
-All photos in images/solutions/ and images/zhyao/ belong to ZHYAO
-(Hebei Zhanyao Intelligent Equipment Technology Co., Ltd.) and are used
-on this website with ZHYAO's permission (December 2026).
-Source: https://zhyao-coatingline.en.made-in-china.com/
+Nguồn ảnh / Image credits
+
+images/solutions/  và  images/zhyao/
+  Ảnh thiết bị của ZHYAO (Hebei Zhanyao Intelligent Equipment Technology Co., Ltd.),
+  dùng trên website với sự cho phép của ZHYAO (12/2026).
+  Nguồn: https://zhyao-coatingline.en.made-in-china.com/
+  images/zhyao/video-thumb.jpg: ảnh bìa video YouTube của ZHYAO
+  (https://www.youtube.com/watch?v=Vd4pqda8LQY)
+
+images/industries/electrical-cabinet.jpg
+  Ảnh của ZHYAO (như trên).
+
+images/industries/hvac-units.jpg
+  Pexels (Pexels License): https://www.pexels.com/photo/outdoor-units-of-air-conditioners-12898242/
+
+images/industries/1485965120184-e220f721d03e.jpg
+images/industries/1503376780353-7e6692767b70.jpg
+images/industries/1504917595217-d4dc5ebe6122.jpg
+images/industries/1600585154340-be6161a56a0c.jpg
+  Unsplash (Unsplash License), tên file là mã ảnh trên Unsplash:
+  https://unsplash.com/photos/<mã ảnh>
