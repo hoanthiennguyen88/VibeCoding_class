@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers config for htct.vn
+  // Only the powder-coating-landing folder is published; everything else in this repo (zip, README) stays private.
+  "name": "htct-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./powder-coating-landing",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
