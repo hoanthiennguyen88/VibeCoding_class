@@ -16,6 +16,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://htct.vn/en" />
   </url>
   <url>
+    <loc>https://htct.vn/gioi-thieu</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://htct.vn/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://htct.vn/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://htct.vn/about" />
+  </url>
+  <url>
+    <loc>https://htct.vn/about</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://htct.vn/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://htct.vn/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://htct.vn/about" />
+  </url>
+  <url>
     <loc>https://htct.vn/kien-thuc/</loc>
     <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://htct.vn/kien-thuc/" />
