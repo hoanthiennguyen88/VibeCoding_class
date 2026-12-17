@@ -50,6 +50,8 @@ Thiết bị điện và tủ bảng điện; điều hoà và gia dụng; phụ
 - [Cyclone or cartridge powder recovery?](https://htct.vn/knowledge/cyclone-or-cartridge): English version of the guide above (author: Peter Nguyen)
 - [Chi phí đầu tư dây chuyền sơn tĩnh điện gồm những gì?](https://htct.vn/kien-thuc/chi-phi-day-chuyen-son-tinh-dien): 6 nhóm chi phí (thiết bị, phụ trợ, vận chuyển và thuế, lắp đặt, phần nhà máy chuẩn bị, vận hành), yếu tố quyết định giá, checklist so sánh báo giá; HTCT báo giá bằng USD (tác giả: kỹ sư Peter Nguyen)
 - [Powder coating line cost: what goes into the investment?](https://htct.vn/knowledge/powder-coating-line-cost): English version of the cost guide above; quotes in USD (author: Peter Nguyen)
+- [Xử lý bề mặt trước sơn tĩnh điện: mấy bước là đủ?](https://htct.vn/kien-thuc/xu-ly-be-mat-may-buoc): so sánh tiền xử lý 3, 5, 7 bước và phun bi; chọn theo vật liệu, môi trường sử dụng (ISO 12944) và tiêu chuẩn khách hàng (tác giả: kỹ sư Peter Nguyen)
+- [Powder coating pretreatment: how many stages do you need?](https://htct.vn/knowledge/pretreatment-stages): English version of the pretreatment guide above (author: Peter Nguyen)
 
 ## Liên kết / Links
 - LinkedIn: https://www.linkedin.com/company/144249911/
