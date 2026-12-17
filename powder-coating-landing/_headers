@@ -9,3 +9,21 @@
 
 /og-image.jpg
   Cache-Control: public, max-age=2592000
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/
+  Content-Type: text/html; charset=utf-8
+
+/en
+  Content-Type: text/html; charset=utf-8
+
+/kien-thuc/*
+  Content-Type: text/html; charset=utf-8
+
+/knowledge/*
+  Content-Type: text/html; charset=utf-8

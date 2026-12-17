@@ -46,6 +46,8 @@ Thiết bị điện và tủ bảng điện; điều hoà và gia dụng; phụ
 ## Trang / Pages
 - [Trang tiếng Việt](https://htct.vn/): giải pháp, quy trình, cam kết, đối tác ZHYAO, hỏi đáp, liên hệ
 - [English page](https://htct.vn/en): solutions, process, commitments, export terms, FAQ for buyers in India
+- [Kiến thức (mục lục bài kỹ thuật)](https://htct.vn/kien-thuc/): danh sách toàn bộ bài kỹ thuật tiếng Việt
+- [Knowledge base (guide index)](https://htct.vn/knowledge/): list of all English engineering guides
 - [Chọn hệ thu hồi bột cyclone hay cartridge?](https://htct.vn/kien-thuc/cyclone-hay-cartridge): so sánh thời gian đổi màu, lượng bột thu hồi, điện năng, mặt bằng, chi phí; cách chọn theo sản xuất thực tế (tác giả: kỹ sư Peter Nguyen)
 - [Cyclone or cartridge powder recovery?](https://htct.vn/knowledge/cyclone-or-cartridge): English version of the guide above (author: Peter Nguyen)
 - [Chi phí đầu tư dây chuyền sơn tĩnh điện gồm những gì?](https://htct.vn/kien-thuc/chi-phi-day-chuyen-son-tinh-dien): 6 nhóm chi phí (thiết bị, phụ trợ, vận chuyển và thuế, lắp đặt, phần nhà máy chuẩn bị, vận hành), yếu tố quyết định giá, checklist so sánh báo giá; HTCT báo giá bằng USD (tác giả: kỹ sư Peter Nguyen)

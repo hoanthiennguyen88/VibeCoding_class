@@ -170,26 +170,16 @@ img.is-broken { opacity: 0; }
 .scroll-hint__mouse span { width: 4px; height: 8px; border-radius: 2px; background: var(--white); animation: wheel 1.6s infinite; }
 @keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(12px); } }
 
-/* =========================================================
-   SPLIT TEXT (chữ xuất hiện từng từ)
-   ========================================================= */
-[data-split] .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
-[data-split] .word > span {
-  display: inline-block; transform: translateY(110%) rotate(4deg); opacity: 0;
-  transition: transform 1s var(--ease), opacity 1s var(--ease);
-  transition-delay: calc(var(--i) * 70ms);
-}
-[data-split].is-visible .word > span { transform: none; opacity: 1; }
 
 /* =========================================================
    REVEAL ON SCROLL
    ========================================================= */
-[data-reveal] { opacity: 0; transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--delay, 0ms); }
-[data-reveal="up"] { transform: translateY(40px); }
-[data-reveal="left"] { transform: translateX(-60px); }
-[data-reveal="right"] { transform: translateX(60px); }
-[data-reveal="zoom"] { transform: scale(.92); }
-[data-reveal].is-visible { opacity: 1; transform: none; }
+.js [data-reveal] { opacity: 0; transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--delay, 0ms); }
+.js [data-reveal="up"] { transform: translateY(40px); }
+.js [data-reveal="left"] { transform: translateX(-60px); }
+.js [data-reveal="right"] { transform: translateX(60px); }
+.js [data-reveal="zoom"] { transform: scale(.92); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
 
 /* =========================================================
    MARQUEE
@@ -699,5 +689,37 @@ img.is-broken { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
-  [data-reveal], [data-split] .word > span { opacity: 1; transform: none; }
+  .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   SEO/UX fixes 12/2026: menu điện thoại, nút nổi, trang mục lục
+   ========================================================= */
+.hero { align-items: safe center; }
+.nav a { white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 901px) { .nav { gap: 18px; font-size: .9rem; } .lang-switch { margin-left: 14px; } }
+@media (max-width: 1040px) and (min-width: 901px) { .nav { gap: 12px; font-size: .84rem; } .nav__cta { padding-inline: 16px; } }
+@media (max-width: 900px) {
+  .header.menu-open { background: #fff !important; color: var(--text); box-shadow: 0 1px 0 var(--line); backdrop-filter: none; }
+  .nav { z-index: 99; background: #fff; max-height: calc(100svh - var(--header-h)); overflow-y: auto; }
+  .nav a:not(.btn) { min-height: 44px; display: flex; align-items: center; }
+}
+@media (max-width: 600px) {
+  .hero { align-items: flex-start; padding-top: calc(var(--header-h) + 36px); }
+  .zalo-fab { right: 14px; bottom: 14px; padding: 10px 16px; font-size: .85rem; }
+  .to-top { display: none; }
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .btn { flex: none; width: 100%; justify-content: center; text-align: center; }
+}
+/* chừa chỗ cho nút Zalo/WhatsApp để không che link ở cuối trang */
+.footer__bottom { padding-bottom: 64px; }
+
+/* Trang mục lục Kiến thức / Knowledge */
+.hub-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+.hub-card { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; background: #fff; transition: border-color .25s, box-shadow .25s, transform .25s; }
+.hub-card:hover { border-color: var(--blue-500); box-shadow: var(--shadow); transform: translateY(-2px); }
+.hub-card h2 { font-size: 1.2rem; margin: 0 0 8px; }
+.hub-card p { margin: 0 0 10px; color: var(--muted); }
+.hub-card small { color: var(--muted); font-weight: 600; }
+.hero__stats strong span { font-size: inherit; color: inherit; }
+.article .hub-list { padding-left: 0; }

@@ -54,16 +54,8 @@
     img.addEventListener("error", fail);
   });
 
-  /* ---------- Split text: tách chữ thành từng từ ---------- */
-  $$("[data-split]").forEach((el) => {
-    const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute("aria-label", words.join(" "));
-    el.innerHTML = words
-      .map((w, i) => `<span class="word" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`)
-      .join(" ");
-  });
-
   /* ---------- Reveal khi cuộn (IntersectionObserver) ---------- */
+  // Chỉ ẩn nội dung khi JS đã chạy (class "js" trên <html>); hero không dùng hiệu ứng để hiện ngay.
   $$("[data-delay]").forEach((el) => el.style.setProperty("--delay", `${el.dataset.delay}ms`));
 
   const revealObserver = new IntersectionObserver(
@@ -79,39 +71,10 @@
     },
     { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
   );
-  $$("[data-reveal], [data-split]").forEach((el) => revealObserver.observe(el));
+  $$("[data-reveal]").forEach((el) => revealObserver.observe(el));
 
-  /* ---------- Bộ đếm số ---------- */
-  // Số thật đã có sẵn trong HTML (để Google/AI đọc được); JS chỉ chạy hiệu ứng đếm từ 0
-  const fmt = new Intl.NumberFormat(T.locale);
-  const animateCount = (el) => {
-    const target = +el.dataset.count;
-    const duration = 1800;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = fmt.format(Math.round(target * eased));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const countObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        animateCount(entry.target);
-        countObserver.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.6 }
-  );
-  if (!reduceMotion) {
-    $$("[data-count]").forEach((el) => {
-      el.textContent = fmt.format(0);
-      countObserver.observe(el);
-    });
-  }
+  // Số liệu (data-count) giữ nguyên giá trị thật trong HTML, không chạy hiệu ứng đếm,
+  // để ảnh chụp màn hình hay trình thu thập dữ liệu không bắt được số sai.
 
   /* ---------- Video YouTube: chỉ tải khi bấm phát ---------- */
   // Nút video là một link YouTube thật. Chỉ nhúng video ngay trên trang khi chạy trên htct.vn hoặc
